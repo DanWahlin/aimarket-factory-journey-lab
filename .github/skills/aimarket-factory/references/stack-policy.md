@@ -1,0 +1,3 @@
+# Stack policy
+
+Canonical stacks: Contract F0-F1; API F2-F4; Web F5-F6; Search F7-F8; Chat F9-F10; Infra F12-F13. F11 is a read-only preflight gate, not a code stack. F11 and F12 may proceed independently, and F13 waits for both. F14 integration and F15 release are gated work items. Bottom-to-top PR bases must follow dependencies; independent work stays in separate stacks. One branch belongs to one stack. `gh stack link` and read-only/API verification are allowed. Only humans may invoke sync/rebase diagnostics. Agents and workflows never invoke `gh stack merge`. Limits: two active stacks, three open layers each, four PRs in review.

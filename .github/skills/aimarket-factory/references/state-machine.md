@@ -1,0 +1,3 @@
+# State machine
+
+Allowed states are `proposed`, `needs-clarification`, `planned`, `ready`, `running`, `review`, `blocked`, `done`, and `cancelled`, each prefixed `factory:`. Exactly one is present. Only a maintainer may enter `ready`; workflows may request clarification, report blocked/review status, or append evidence but never self-authorize. Re-read labels and expected head/base before every safe output. Duplicate or stale events are no-ops with an audit comment. Cancellation is allowed from every active state; blocked work resumes only after the blocker evidence changes and a maintainer reauthorizes it.
