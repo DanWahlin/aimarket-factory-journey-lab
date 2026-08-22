@@ -9,6 +9,7 @@ engine:
   id: copilot
 strict: true
 permissions:
+  copilot-requests: write
   contents: read
   issues: read
   discussions: read

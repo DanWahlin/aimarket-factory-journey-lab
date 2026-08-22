@@ -13,6 +13,7 @@ engine:
 strict: true
 if: vars.AIMARKET_FACTORY_ENABLED == 'true'
 permissions:
+  copilot-requests: write
   contents: read
   issues: read
   pull-requests: read
