@@ -14,6 +14,13 @@ The inherited product sources remain:
 
 This contract freezes their stable customer behavior for the factory run. `FACTORY.md` governs how work is authorized and delivered; it does not redefine the product.
 
+**F0 frozen baseline:** The complete, reviewable index of this contract's
+headings and its repository-local and inherited source references is
+[`docs/contract-heading-inventory.md`](./docs/contract-heading-inventory.md).
+References to an inherited phase-plan file are whole-document references:
+every heading below that document's title is in scope, not only the examples
+restated here.
+
 **Included:** Product browsing and filtering, product details, cart management, order creation, local semantic-search fallback, Azure AI Search, catalog-grounded chat, local verification, disposable Azure staging, monitoring, evidence, and cleanup.
 
 **Out of scope:** Authentication, payments, image upload, email, an admin dashboard, rate limiting, WebSockets, production deployment, multi-language implementations, and a durable customer database.
@@ -101,4 +108,9 @@ After human staging approval, a bounded two-attempt verifier applies the same se
 
 ## Change control
 
-F0 freezes this document and every referenced heading. A product change requires an approved RFC, a contract issue that names the affected headings, updated deterministic fixtures, and human review. Agents may identify ambiguity but may not silently weaken inherited behavior or change this contract while implementing another issue.
+F0 freezes this document and every referenced heading as indexed in
+[`docs/contract-heading-inventory.md`](./docs/contract-heading-inventory.md).
+A product change requires an approved RFC, a contract issue that names the
+affected headings, updated deterministic fixtures, and human review. Agents
+may identify ambiguity but may not silently weaken inherited behavior or
+change this contract while implementing another issue.
