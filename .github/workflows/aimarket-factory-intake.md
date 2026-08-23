@@ -1,7 +1,7 @@
 ---
 on:
   issues:
-    types: [opened, edited, labeled]
+    types: [opened, edited]
   discussion:
     types: [created, edited]
   workflow_dispatch:
