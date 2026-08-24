@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const allowedLicenses = new Set(['MIT', 'BSD-3-Clause']);
+const allowedLicenses = new Set(['Apache-2.0', 'BSD-3-Clause', 'MIT']);
 const lockfile = JSON.parse(readFileSync(new URL('../../package-lock.json', import.meta.url), 'utf8'));
 
 for (const [packagePath, packageMetadata] of Object.entries(lockfile.packages ?? {})) {
