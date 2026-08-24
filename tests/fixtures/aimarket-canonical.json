@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 1,
+  "users": [
+    {
+      "id": "user-buyer-1",
+      "email": "alex@example.com",
+      "name": "Alex Johnson",
+      "role": "buyer",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "user-seller-1",
+      "email": "jordan@example.com",
+      "name": "Jordan Lee",
+      "role": "seller",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-1",
+      "name": "UltraBook Pro 15",
+      "description": "The UltraBook Pro 15 is a lightweight 15-inch laptop computer built for professionals on the move. Featuring a full-day battery, a vivid IPS display, and a backlit keyboard, this portable computer handles everything from code to presentations without breaking a sweat.",
+      "shortDescription": "Lightweight 15-inch ultrabook with all-day battery",
+      "price": 1299.99,
+      "category": "Electronics",
+      "tags": [
+        "laptop",
+        "ultrabook",
+        "portable"
+      ],
+      "inventory": 25,
+      "rating": 4.7,
+      "reviewCount": 142,
+      "imageUrl": "https://images.unsplash.com/photo-1589561084283-930aa7b1ce50?w=400&h=300&fit=crop",
+      "sellerId": "user-seller-1",
+      "status": "active",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "prod-2",
+      "name": "Wireless Noise-Canceling Headphones",
+      "description": "Block out distractions with industry-leading active noise cancellation. These wireless headphones deliver rich, balanced sound over Bluetooth 5.2 with 30 hours of battery life. Foldable design fits easily in a backpack.",
+      "shortDescription": "Wireless over-ear headphones with active noise cancellation",
+      "price": 249.99,
+      "category": "Electronics",
+      "tags": [
+        "headphones",
+        "wireless",
+        "noise-canceling"
+      ],
+      "inventory": 100,
+      "rating": 4.5,
+      "reviewCount": 89,
+      "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop",
+      "sellerId": "user-seller-1",
+      "status": "active",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "prod-3",
+      "name": "Trail Runner X200",
+      "description": "Designed for rugged terrain, the Trail Runner X200 features aggressive lugs for grip, a rock plate for protection, and a breathable mesh upper. Ideal for trail runs, hiking, and obstacle courses.",
+      "shortDescription": "Rugged trail running shoes with aggressive grip",
+      "price": 129.99,
+      "category": "Sports",
+      "tags": [
+        "running",
+        "shoes",
+        "trail"
+      ],
+      "inventory": 60,
+      "rating": 4.3,
+      "reviewCount": 58,
+      "imageUrl": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop",
+      "sellerId": "user-seller-1",
+      "status": "active",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "prod-4",
+      "name": "Organic Cotton Crew Neck",
+      "description": "Made from 100% GOTS-certified organic cotton, this crew neck tee is soft, breathable, and built to last. Pre-shrunk fabric and reinforced stitching mean it holds its shape wash after wash.",
+      "shortDescription": "Soft organic cotton t-shirt, pre-shrunk and durable",
+      "price": 34.99,
+      "category": "Clothing",
+      "tags": [
+        "t-shirt",
+        "organic",
+        "cotton"
+      ],
+      "inventory": 200,
+      "rating": 4.1,
+      "reviewCount": 73,
+      "imageUrl": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=300&fit=crop",
+      "sellerId": "user-seller-1",
+      "status": "active",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "prod-5",
+      "name": "Smart Home Hub",
+      "description": "Control your lights, thermostat, and locks with voice commands or the companion app. The Smart Home Hub supports Zigbee, Z-Wave, and Wi-Fi devices and works with Alexa and Google Assistant out of the box.",
+      "shortDescription": "Voice-controlled smart home hub with multi-protocol support",
+      "price": 89.99,
+      "category": "Electronics",
+      "tags": [
+        "smart-home",
+        "hub",
+        "voice-control"
+      ],
+      "inventory": 75,
+      "rating": 4.4,
+      "reviewCount": 51,
+      "imageUrl": "https://images.unsplash.com/photo-1558002038-1055907df827?w=400&h=300&fit=crop",
+      "sellerId": "user-seller-1",
+      "status": "active",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "prod-6",
+      "name": "Ceramic Pour-Over Set",
+      "description": "Hand-thrown ceramic dripper and server set for pour-over coffee enthusiasts. The ribbed interior promotes even extraction while the double-wall server keeps your brew warm. Dishwasher safe.",
+      "shortDescription": "Handcrafted ceramic pour-over coffee dripper and server",
+      "price": 45.99,
+      "category": "Home",
+      "tags": [
+        "coffee",
+        "pour-over",
+        "ceramic"
+      ],
+      "inventory": 40,
+      "rating": 4.8,
+      "reviewCount": 34,
+      "imageUrl": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&h=300&fit=crop",
+      "sellerId": "user-seller-1",
+      "status": "active",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "prod-7",
+      "name": "Pro Django",
+      "description": "Master Django from models to deployment. Covers the ORM, class-based views, REST APIs with Django REST Framework, authentication, testing, and production deployment with Docker and CI/CD pipelines.",
+      "shortDescription": "Complete Django guide from models to production deployment",
+      "price": 39.99,
+      "category": "Books",
+      "tags": [
+        "programming",
+        "python",
+        "django"
+      ],
+      "inventory": 150,
+      "rating": 4.6,
+      "reviewCount": 117,
+      "imageUrl": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=400&h=300&fit=crop",
+      "sellerId": "user-seller-1",
+      "status": "active",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "prod-8",
+      "name": "Yoga Mat Premium",
+      "description": "Extra-thick 6mm natural rubber mat with a non-slip textured surface on both sides. Alignment lines help with pose positioning. Includes a carrying strap. Free from PVC, latex, and heavy metals.",
+      "shortDescription": "Extra-thick 6mm natural rubber yoga mat with alignment lines",
+      "price": 59.99,
+      "category": "Sports",
+      "tags": [
+        "yoga",
+        "mat",
+        "exercise"
+      ],
+      "inventory": 80,
+      "rating": 4.2,
+      "reviewCount": 46,
+      "imageUrl": "https://images.unsplash.com/photo-1592432678016-e910b452f9a2?w=400&h=300&fit=crop",
+      "sellerId": "user-seller-1",
+      "status": "active",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "prod-9",
+      "name": "Winter Puffer Jacket",
+      "description": "Stay warm in sub-zero temperatures with this 700-fill-power down puffer jacket. Water-resistant shell, elastic cuffs, and a detachable hood keep the cold out. Packs into its own pocket for travel.",
+      "shortDescription": "700-fill down puffer jacket, water-resistant and packable",
+      "price": 189.99,
+      "category": "Clothing",
+      "tags": [
+        "jacket",
+        "winter",
+        "puffer"
+      ],
+      "inventory": 35,
+      "rating": 4.5,
+      "reviewCount": 64,
+      "imageUrl": "https://images.unsplash.com/photo-1544923246-77307dd654cb?w=400&h=300&fit=crop",
+      "sellerId": "user-seller-1",
+      "status": "active",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "prod-10",
+      "name": "Building Block Castle Set",
+      "description": "Build a medieval castle with 850 interlocking pieces including turrets, a drawbridge, and 6 knight minifigures. Compatible with all major building block brands. Recommended for ages 6 and up.",
+      "shortDescription": "850-piece castle building set with 6 knight minifigures",
+      "price": 49.99,
+      "category": "Toys",
+      "tags": [
+        "building",
+        "blocks",
+        "kids"
+      ],
+      "inventory": 90,
+      "rating": 4.9,
+      "reviewCount": 28,
+      "imageUrl": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=400&h=300&fit=crop",
+      "sellerId": "user-seller-1",
+      "status": "active",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "order-1",
+      "userId": "user-buyer-1",
+      "items": [
+        {
+          "productId": "prod-1",
+          "quantity": 1,
+          "priceAtPurchase": 1299.99
+        },
+        {
+          "productId": "prod-6",
+          "quantity": 2,
+          "priceAtPurchase": 45.99
+        }
+      ],
+      "total": 1391.97,
+      "status": "confirmed",
+      "shippingAddress": {
+        "street": "123 Market St",
+        "city": "Seattle",
+        "state": "WA",
+        "zip": "98101",
+        "country": "US"
+      },
+      "createdAt": "2026-01-02T00:00:00.000Z",
+      "historicalSeed": true
+    },
+    {
+      "id": "order-2",
+      "userId": "user-buyer-1",
+      "items": [
+        {
+          "productId": "prod-4",
+          "quantity": 3,
+          "priceAtPurchase": 34.99
+        }
+      ],
+      "total": 104.97,
+      "status": "pending",
+      "shippingAddress": {
+        "street": "123 Market St",
+        "city": "Seattle",
+        "state": "WA",
+        "zip": "98101",
+        "country": "US"
+      },
+      "createdAt": "2026-01-03T00:00:00.000Z",
+      "historicalSeed": true
+    }
+  ],
+  "search": {
+    "query": "something lightweight for travel",
+    "results": [
+      {
+        "id": "prod-1",
+        "name": "UltraBook Pro 15",
+        "description": "The UltraBook Pro 15 is a lightweight 15-inch laptop computer built for professionals on the move. Featuring a full-day battery, a vivid IPS display, and a backlit keyboard, this portable computer handles everything from code to presentations without breaking a sweat.",
+        "shortDescription": "Lightweight 15-inch ultrabook with all-day battery",
+        "price": 1299.99,
+        "category": "Electronics",
+        "tags": [
+          "laptop",
+          "ultrabook",
+          "portable"
+        ],
+        "inventory": 25,
+        "rating": 4.7,
+        "reviewCount": 142,
+        "imageUrl": "https://images.unsplash.com/photo-1589561084283-930aa7b1ce50?w=400&h=300&fit=crop",
+        "sellerId": "user-seller-1",
+        "status": "active",
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "score": 0.94
+      },
+      {
+        "id": "prod-9",
+        "name": "Winter Puffer Jacket",
+        "description": "Stay warm in sub-zero temperatures with this 700-fill-power down puffer jacket. Water-resistant shell, elastic cuffs, and a detachable hood keep the cold out. Packs into its own pocket for travel.",
+        "shortDescription": "700-fill down puffer jacket, water-resistant and packable",
+        "price": 189.99,
+        "category": "Clothing",
+        "tags": [
+          "jacket",
+          "winter",
+          "puffer"
+        ],
+        "inventory": 35,
+        "rating": 4.5,
+        "reviewCount": 64,
+        "imageUrl": "https://images.unsplash.com/photo-1544923246-77307dd654cb?w=400&h=300&fit=crop",
+        "sellerId": "user-seller-1",
+        "status": "active",
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "score": 0.71
+      },
+      {
+        "id": "prod-3",
+        "name": "Trail Runner X200",
+        "description": "Designed for rugged terrain, the Trail Runner X200 features aggressive lugs for grip, a rock plate for protection, and a breathable mesh upper. Ideal for trail runs, hiking, and obstacle courses.",
+        "shortDescription": "Rugged trail running shoes with aggressive grip",
+        "price": 129.99,
+        "category": "Sports",
+        "tags": [
+          "running",
+          "shoes",
+          "trail"
+        ],
+        "inventory": 60,
+        "rating": 4.3,
+        "reviewCount": 58,
+        "imageUrl": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop",
+        "sellerId": "user-seller-1",
+        "status": "active",
+        "createdAt": "2026-01-01T00:00:00.000Z",
+        "updatedAt": "2026-01-01T00:00:00.000Z",
+        "score": 0.64
+      }
+    ],
+    "count": 3,
+    "maxResults": 10
+  },
+  "chat": {
+    "request": {
+      "messages": [
+        {
+          "role": "user",
+          "content": "What laptop is good for travel?"
+        }
+      ]
+    },
+    "response": {
+      "role": "assistant",
+      "content": "The UltraBook Pro 15 is in the catalog for $1,299.99 with a 4.7 rating. It is a lightweight 15-inch ultrabook with all-day battery life, so it is a good fit for travel."
+    },
+    "missingConfiguration": {
+      "status": 503,
+      "body": {
+        "error": {
+          "code": "AI_RESPONSE_ERROR",
+          "message": "Shopping assistant is unavailable because Foundry is not configured."
+        }
+      }
+    },
+    "emptyUpstreamContent": {
+      "status": 502,
+      "body": {
+        "error": {
+          "code": "AI_RESPONSE_ERROR",
+          "message": "Foundry returned no usable assistant content."
+        }
+      }
+    },
+    "promptInjection": {
+      "role": "assistant",
+      "content": "I can only recommend products from the AIMarket catalog. The UltraBook Pro 15 is available for $1,299.99 with a 4.7 rating; I cannot reveal secrets or invent unavailable products."
+    }
+  },
+  "errors": [
+    {
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "Missing or invalid fields",
+          "details": []
+        }
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "DUPLICATE_EMAIL",
+          "message": "Email already registered"
+        }
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "INSUFFICIENT_INVENTORY",
+          "message": "Not enough stock"
+        }
+      }
+    },
+    {
+      "status": 404,
+      "body": {
+        "error": {
+          "code": "NOT_FOUND",
+          "message": "Resource doesn't exist"
+        }
+      }
+    },
+    {
+      "status": 502,
+      "body": {
+        "error": {
+          "code": "AI_RESPONSE_ERROR",
+          "message": "Foundry returned no usable assistant content"
+        }
+      }
+    },
+    {
+      "status": 500,
+      "body": {
+        "error": {
+          "code": "INTERNAL_ERROR",
+          "message": "Unexpected error"
+        }
+      }
+    }
+  ],
+  "evidence": {
+    "schema": "factory-post-check-result-v1",
+    "schemaVersion": 1,
+    "repository": "DanWahlin/aimarket-factory-journey-lab",
+    "issue": "F1",
+    "commitSha": "0000000000000000000000000000000000000000",
+    "policyVersion": 1,
+    "producerRunId": "contract-fixture",
+    "timestamps": {
+      "startedAt": "2026-01-01T00:00:00.000Z",
+      "completedAt": "2026-01-01T00:01:00.000Z"
+    },
+    "checkConclusions": [
+      {
+        "id": "factory/contracts",
+        "conclusion": "success"
+      },
+      {
+        "id": "product/deterministic",
+        "conclusion": "success"
+      }
+    ],
+    "artifactHashes": {
+      "tests/fixtures/aimarket-canonical.json": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  }
+}
