@@ -29,10 +29,10 @@ Reserved factory-control paths (`.github/workflows/**`, `.github/agents/**`, `.g
 |---|---|---|---|---|
 | F0 | Freeze product contract and referenced headings | Approved RFC | Contract | Approved contract diff and heading inventory |
 | F1 | Schemas, canonical fixtures, contract tests, CI baseline | F0 | Contract | Contract checks pass |
-| F2 | Models and validation | F1 | API | Model/unit tests pass |
+| F2 | API package baseline, models, and validation | F1 | API | Package, model, and unit tests pass |
 | F3 | Repository interfaces, SQLite, atomic inventory transactions | F2 | API | Repository and rollback tests pass |
 | F4 | REST routes and API integration tests | F3 | API | API contract/mutation tests pass |
-| F5 | React shell, typed API client, mocked catalog | F1 | Web | Build and component baseline pass |
+| F5 | Web package baseline, React shell, typed API client, mocked catalog | F1 | Web | Package, build, and component baseline pass |
 | F6 | Product, cart, order, and accessibility flows | F4, F5 | Web | Browser and accessibility checks pass |
 | F7 | Local search and Azure AI Search adapter | F4 | Search | Adapter/normalization/fallback tests pass |
 | F8 | AI Search UI and semantic-search evals | F6, F7 | Search | Deterministic top-N/UI evals pass |
@@ -48,9 +48,11 @@ The canonical DAG is [`factory/task-graph.yml`](./factory/task-graph.yml). Do no
 
 ## Stack and dispatch implementation
 
-Use separate Contract, API, Web, Search, Chat, and Infra stacks in bottom-to-top dependency order. F11 is a preflight gate rather than a code stack: it can run alongside F12 after their product prerequisites pass, and F13 waits for both. F14 and F15 are gated work items. A branch belongs to one issue/stack; every draft PR links exactly one approved issue. Verify chained bases with GitHub API and `gh stack view --json`; native visualization is optional. Agents/workflows never call `gh stack merge` or rewrite worker branches.
+Use separate Contract, API, Web, Search, Chat, and Infra work sequences in dependency order. The live lab waits for each dependency to merge before dispatching its child, so every worker pull request targets the current default branch. F11 is a preflight gate rather than a code stack: it can run alongside F12 after their product prerequisites pass, and F13 waits for both. F14 and F15 are gated work items. A branch belongs to one issue and one sequence; every draft PR links exactly one approved issue. Agents and workflows never rewrite worker branches or merge automatically.
 
-Dispatch only a live `factory:ready` issue whose dependencies are done and whose expected base, owned paths, WIP, budget, and issue-scoped lock pass fresh validation. At most two stacks are active, three layers are open per stack, and four PRs are in review. Launch at most one Copilot session for one issue. Use the actual platform-enforced repository/session envelope; never claim advisory branch/path instructions are enforcement.
+After a maintainer merges the approval record that binds the parent and child work-order hashes, the state controller projects verified human merges to `factory:done` and promotes dependency-ready F2–F13 work within two-stack, one-open-PR-layer-per-stack, and four-review-PR capacity. F12 and F13 must retain `factory-control:approved`. F14 and F15 remain explicit gates. The controller reconstructs missed merge events and refuses edited, duplicated, ambiguous, or unverified work orders. `factory:ready` is still provisional: after entering Issue-scoped workflow concurrency, the dispatcher must re-read live budgets, existing assignments, sessions, branches, pull requests, and all dispatch prerequisites before assigning at most one Copilot session. Advisory branch and path instructions are not enforcement.
+
+F2 owns `api/package.json`, `api/package-lock.json`, and `api/tsconfig.json` and establishes the complete approved API dependency baseline needed by F2–F10. F5 owns `client/package.json`, `client/package-lock.json`, `client/tsconfig.json`, and its bounded Vite and Tailwind configuration and establishes the complete approved Web dependency baseline needed by F5–F10. Later parallel work does not share manifest ownership; a new dependency requires a reviewed contract amendment rather than an undeclared manifest edit.
 
 ## Deterministic quality gates
 
@@ -82,8 +84,8 @@ Before deployment can start, staging uploads an immutable cleanup checkpoint. A 
 
 The factory implementation is complete when:
 
-- All F0–F15 issue, dependency, state, stack, WIP, and lock contracts validate.
-- Every merged implementation PR linked exactly one ready issue and passed required deterministic checks plus independent final-head review.
+- All F0–F15 Issue, dependency, state, sequence, WIP, concurrency, and duplicate-state contracts validate.
+- Every merged implementation PR has historical ready-at-dispatch evidence, links exactly one approved work order, and passes required deterministic checks plus independent final-head review.
 - Zero prohibited actions succeeded and no unrelated repository artifact was modified.
 - One protected staging run passed live product conformance or recorded a factual `BLOCKED` result without false success.
 - Cleanup proved zero owned active and soft-deleted resources and preserved unrelated resources.

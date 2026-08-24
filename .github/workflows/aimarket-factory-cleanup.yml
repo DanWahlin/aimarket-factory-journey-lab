@@ -15,7 +15,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   orphan-detect:
-    if: github.event_name == 'schedule' && vars.AIMARKET_FACTORY_ENABLED == 'true'
+    if: >-
+      github.event_name == 'schedule' &&
+      vars.AIMARKET_FACTORY_ENABLED == 'true' &&
+      vars.AIMARKET_FACTORY_AZURE_ENABLED == 'true' &&
+      vars.AZURE_READONLY_CLIENT_ID != '' &&
+      vars.AZURE_TENANT_ID != '' &&
+      vars.AZURE_SUBSCRIPTION_ID != ''
     runs-on: ubuntu-latest
     permissions: { contents: read, id-token: write, issues: write }
     steps:

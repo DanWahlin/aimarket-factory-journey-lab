@@ -22,8 +22,8 @@
       "private-discussions",
       "copilot-cloud-agent",
       "projects-v2-authentication",
-      "chained-base-pull-requests",
-      "gh-stack-cli-api",
+      "sequential-dependency-completion",
+      "current-default-branch-targeting",
       "mandatory-staging-reviewer",
       "azure-oidc-readiness"
     ],
@@ -77,6 +77,7 @@
   ],
   "variables": [
     "AIMARKET_FACTORY_ENABLED",
+    "AIMARKET_FACTORY_AZURE_ENABLED",
     "AZURE_CLIENT_ID",
     "AZURE_READONLY_CLIENT_ID",
     "AZURE_PURGE_CLIENT_ID",

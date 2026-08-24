@@ -21,6 +21,7 @@ tasks:
     risk: medium
     specialist: aimarket-spec-steward
     mayFinishBlocked: false
+    automaticDispatch: false
     expectedArtifacts: [PRODUCT.md, contract-heading-inventory]
   - id: F1
     title: Add schemas, fixtures, contract tests, and CI baseline
@@ -30,16 +31,18 @@ tasks:
     risk: medium
     specialist: aimarket-spec-steward
     mayFinishBlocked: false
+    automaticDispatch: false
     expectedArtifacts: [contract-schemas, canonical-fixtures, contract-tests]
   - id: F2
-    title: Models and validation
+    title: API package baseline, models, and validation
     dependsOn: [F1]
     stack: API
     area: api
     risk: low
     specialist: aimarket-api
     mayFinishBlocked: false
-    expectedArtifacts: [api-models, validation-tests]
+    automaticDispatch: true
+    expectedArtifacts: [api-package-baseline, api-models, validation-tests]
   - id: F3
     title: Repository interfaces, SQLite implementation, and inventory transactions
     dependsOn: [F2]
@@ -48,6 +51,7 @@ tasks:
     risk: medium
     specialist: aimarket-api
     mayFinishBlocked: false
+    automaticDispatch: true
     expectedArtifacts: [repository-interfaces, sqlite-repositories, transaction-tests]
   - id: F4
     title: REST routes and API integration tests
@@ -57,16 +61,18 @@ tasks:
     risk: medium
     specialist: aimarket-api
     mayFinishBlocked: false
+    automaticDispatch: true
     expectedArtifacts: [rest-routes, api-integration-tests]
   - id: F5
-    title: React shell, typed API client, and mocked catalog
+    title: Web package baseline, React shell, typed API client, and mocked catalog
     dependsOn: [F1]
     stack: Web
     area: web
     risk: low
     specialist: aimarket-web
     mayFinishBlocked: false
-    expectedArtifacts: [react-shell, typed-api-client, mocked-catalog]
+    automaticDispatch: true
+    expectedArtifacts: [web-package-baseline, react-shell, typed-api-client, mocked-catalog]
   - id: F6
     title: Product, cart, order, and accessibility flows
     dependsOn: [F4, F5]
@@ -75,6 +81,7 @@ tasks:
     risk: medium
     specialist: aimarket-web
     mayFinishBlocked: false
+    automaticDispatch: true
     expectedArtifacts: [storefront-flows, accessibility-tests]
   - id: F7
     title: Local search and Azure AI Search adapter
@@ -84,6 +91,7 @@ tasks:
     risk: medium
     specialist: aimarket-search
     mayFinishBlocked: false
+    automaticDispatch: true
     expectedArtifacts: [local-search, azure-search-adapter, search-adapter-tests]
   - id: F8
     title: AI Search UI and semantic-search evals
@@ -93,6 +101,7 @@ tasks:
     risk: medium
     specialist: aimarket-search
     mayFinishBlocked: false
+    automaticDispatch: true
     expectedArtifacts: [ai-search-ui, semantic-search-evals]
   - id: F9
     title: Catalog-grounded chat API and adversarial evals
@@ -102,6 +111,7 @@ tasks:
     risk: security
     specialist: aimarket-chat
     mayFinishBlocked: false
+    automaticDispatch: true
     expectedArtifacts: [chat-api, grounding-evals, adversarial-evals]
   - id: F10
     title: ChatWidget and multi-turn browser tests
@@ -111,6 +121,7 @@ tasks:
     risk: medium
     specialist: aimarket-chat
     mayFinishBlocked: false
+    automaticDispatch: true
     expectedArtifacts: [chat-widget, multi-turn-browser-tests]
   - id: F11
     title: Azure capability, identity, budget, and blocked-outcome preflight
@@ -120,6 +131,7 @@ tasks:
     risk: azure
     specialist: aimarket-security-cost-reviewer
     mayFinishBlocked: true
+    automaticDispatch: true
     provisioningAllowed: false
     expectedArtifacts: [capability-matrix, azure-preflight-report]
   - id: F12
@@ -130,6 +142,8 @@ tasks:
     risk: medium
     specialist: aimarket-infra
     mayFinishBlocked: false
+    automaticDispatch: true
+    requiresControlApproval: true
     expectedArtifacts: [containerfiles, deterministic-build-proof]
   - id: F13
     title: Bicep, RG-scoped identities, ACR hooks, policy, and ownership inventory
@@ -139,6 +153,8 @@ tasks:
     risk: azure
     specialist: aimarket-infra
     mayFinishBlocked: false
+    automaticDispatch: true
+    requiresControlApproval: true
     expectedArtifacts: [bicep, deployment-hooks, identity-policy, ownership-schema]
   - id: F14
     title: Integration candidate and full local suite
@@ -148,6 +164,7 @@ tasks:
     risk: high
     specialist: aimarket-factory-coordinator
     gatedWorkItem: true
+    automaticDispatch: false
     mayFinishBlocked: false
     expectedArtifacts: [integration-candidate, full-local-evidence]
   - id: F15
@@ -159,5 +176,6 @@ tasks:
     risk: azure
     specialist: aimarket-security-cost-reviewer
     gatedWorkItem: true
+    automaticDispatch: false
     mayFinishBlocked: true
     expectedArtifacts: [staging-evidence, cleanup-proof, prerelease, retrospective]

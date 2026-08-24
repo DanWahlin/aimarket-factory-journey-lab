@@ -4,7 +4,7 @@
     {"name": "factory:proposed", "color": "D4C5F9", "description": "Factory work proposed; not authorized"},
     {"name": "factory:needs-clarification", "color": "FBCA04", "description": "Factory work needs human clarification"},
     {"name": "factory:planned", "color": "BFDADC", "description": "Factory work has an accepted plan"},
-    {"name": "factory:ready", "color": "0E8A16", "description": "Maintainer authorized dispatch"},
+    {"name": "factory:ready", "color": "0E8A16", "description": "Approved work is dependency-ready for governed dispatch"},
     {"name": "factory:running", "color": "1D76DB", "description": "One bounded worker session is active"},
     {"name": "factory:review", "color": "5319E7", "description": "Draft PR awaits checks and independent review"},
     {"name": "factory:blocked", "color": "D93F0B", "description": "Work stopped on a factual blocker"},

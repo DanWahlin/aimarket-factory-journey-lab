@@ -25,8 +25,8 @@ This document defines the human-governed control plane that delivers the product
 
 | Role | May | Must not |
 |---|---|---|
-| Maintainer | Approve RFCs, apply `factory:ready`, mark PR ready, approve workflows/environments, merge, approve cleanup and prerelease | Bypass required checks or accept unverifiable evidence |
-| Coordinator | Validate issues/DAG/WIP, acquire dispatch locks, route one ready issue, report state, link and inspect stacks | Edit product code, merge, deploy, approve, rewrite worker branches, or access credentials |
+| Maintainer | Approve the parent plan and bounded work orders, authorize gated work, mark PR ready, approve workflows/environments, merge, approve cleanup and prerelease | Bypass required checks or accept unverifiable evidence |
+| Coordinator | Validate issues/DAG/WIP, enter Issue-scoped workflow concurrency, recheck duplicate state, route one ready issue, report state, and inspect sequences | Edit product code, merge, deploy, approve, rewrite worker branches, or access credentials |
 | Specialist worker | Implement one issue on one branch within declared owned paths and open one draft PR | Change reserved factory paths unless its approved control issue owns them; merge, deploy, release, administer the repository, or read credentials |
 | Independent reviewer | Review the linked issue, frozen plan, final-head diff, checks, security, cost, and scope | Approve its own implementation or rely on implementer reasoning |
 | Deterministic workflow | Build/test/validate, enforce path and contract policy, emit versioned evidence | Treat an LLM opinion as PASS or execute untrusted PR code with privileged credentials |
@@ -38,7 +38,7 @@ Specialist and path instructions are advisory unless a platform capability prove
 
 Allowed states are `factory:proposed`, `factory:needs-clarification`, `factory:planned`, `factory:ready`, `factory:running`, `factory:review`, `factory:blocked`, `factory:done`, and `factory:cancelled`.
 
-Every factory child issue has **exactly one** `factory:*` state label. Every mutating workflow re-reads repository identity, issue state, actor authority, dependency conclusions, expected base/head, WIP, and lock state immediately before requesting a guarded safe output. If state changed, it performs no mutation and records a stale/duplicate result.
+Every factory child issue has **exactly one** allowed factory state label. Every mutating workflow re-reads repository identity, issue state, actor authority, dependency conclusions, expected base/head, WIP, and duplicate assignment/session/branch/PR state immediately before requesting a guarded safe output. If state changed, it performs no mutation and records a stale/duplicate result.
 
 ### Transition table
 
@@ -50,19 +50,19 @@ This table is machine-testable. `* active` means proposed, needs-clarification, 
 | factory:proposed | factory:needs-clarification | intake workflow or maintainer | ambiguity found | comment naming missing fields/questions | remain proposed on unsafe/stale output |
 | factory:needs-clarification | factory:planned | maintainer | clarification accepted | complete issue contract and approved RFC/parent | remain needs-clarification |
 | factory:proposed | factory:planned | maintainer | plan accepted without clarification | complete issue contract and approved RFC/parent | remain proposed |
-| factory:planned | factory:ready | maintainer only | explicit authorization | dependencies declared; acceptance commands; budget/TTL fit | remain planned |
+| factory:planned | factory:ready | state controller, or maintainer for gated work | approved plan plus dependency/WIP reconciliation, or explicit gate | dependencies done; issue contract valid; budget/TTL fit; WIP available | remain planned |
 | factory:blocked | factory:ready | maintainer only | blocker corrected before dispatch | blocker resolution plus fresh dependency/budget proof | remain blocked |
-| factory:ready | factory:running | dispatcher via guarded output | dispatch lock acquired and one session created | maintainer readiness; dependencies done; WIP available; expected base/head | remain ready; release/expire lock |
-| factory:blocked | factory:running | dispatcher via guarded output | retry of previously started work | maintainer reauthorization; blocker resolved; dependencies/WIP fresh; lock acquired | remain blocked |
-| factory:running | factory:review | status workflow via guarded output | draft PR opened | exactly one linked issue; expected branch/base/head; path policy and required checks reported | move/remain blocked |
+| factory:ready | factory:running | dispatcher via guarded output | entered Issue-scoped workflow concurrency and one session created | approved-plan or explicit gated readiness; dependencies done; WIP available; expected base/head; no existing assignment/session/branch/PR | remain ready with no assignment |
+| factory:blocked | factory:running | dispatcher via guarded output | retry of previously started work | maintainer reauthorization; blocker resolved; dependencies/WIP fresh; no existing assignment/session/branch/PR | remain blocked |
+| factory:running | factory:review | deterministic state controller | same-repository Copilot draft PR opened | exactly one linked issue; approved Copilot worker identity; draft status; current running state | remain running and report the mismatch |
 | factory:review | factory:blocked | status workflow or maintainer | failed check, stale head/base, scope breach, or requested changes | failing check/review evidence tied to head SHA | remain review if evidence is stale |
-| factory:review | factory:done | maintainer only | human merge after final review | all required checks pass and independent approval matches final head SHA | remain review |
+| factory:review | factory:done | state controller projecting a maintainer action | verified human merge after final review | exactly one linked issue; required checks pass; independent no-blocker review matches final head SHA; merger has write permission | remain review |
 | factory:running | factory:blocked | status workflow or maintainer | worker/session failure or factual external blocker | sanitized failure evidence and recovery owner | remain running if event is stale |
 | factory:ready | factory:blocked | status workflow or maintainer | dependency, budget, capability, or WIP becomes unavailable | fresh live-state proof | remain ready if proof is stale |
 | factory:proposed | factory:cancelled | maintainer only | cancellation | reason and affected artifacts | remain proposed |
 | factory:needs-clarification | factory:cancelled | maintainer only | cancellation | reason and affected artifacts | remain needs-clarification |
 | factory:planned | factory:cancelled | maintainer only | cancellation | reason and affected artifacts | remain planned |
-| factory:ready | factory:cancelled | maintainer only | cancellation | reason; dispatch lock absent/released | remain ready |
+| factory:ready | factory:cancelled | maintainer only | cancellation | reason; no assignment/session/branch/PR exists | remain ready |
 | factory:running | factory:cancelled | maintainer only | cancellation | reason; session stopped; branch/PR disposition | remain running and escalate if stop unverified |
 | factory:review | factory:cancelled | maintainer only | cancellation | reason; PR closed/not merged | remain review |
 | factory:blocked | factory:cancelled | maintainer only | cancellation | reason; incident/cleanup disposition | remain blocked |
@@ -74,27 +74,31 @@ This table is machine-testable. `* active` means proposed, needs-clarification, 
 
 [`factory/task-graph.yml`](./factory/task-graph.yml) is canonical for F0-F15. A child may run only after every dependency is `factory:done`. F11 may end `BLOCKED` without provisioning; F13 cannot start until F11 succeeds.
 
-Linear stacks are Contract (`F0 -> F1`), API (`F2 -> F3 -> F4`), Web (`F5 -> F6`), Search (`F7 -> F8`), Chat (`F9 -> F10`), and Infra (`F12 -> F13`). F11 is a read-only preflight gate, not a code stack. F11 and F12 may proceed independently after their own dependencies pass, but F13 waits for both. Integration F14 and Release F15 are gated work items, not oversized implementation stacks.
+The maintainer approves the parent plan and bounded F0–F15 work orders once by merging the control change that contains [`factory/approved-work-orders.json`](./factory/approved-work-orders.json). That record binds the repository, parent Issue, child Issue numbers, titles, and body hashes. An edited work order stops automatic advancement until another reviewed control change updates the record. After approval, the deterministic state controller may promote `automaticDispatch: true` work from `factory:planned` to `factory:ready` only when the immutable binding, verified merged dependencies, issue ownership, state labels, and current review/stack capacity pass. Automatic reserved-path work such as F12 and F13 must also retain `factory-control:approved`. F14 and F15 have `automaticDispatch: false` and remain explicit human gates. The controller never approves or merges a pull request.
+
+Logical work sequences are Contract (`F0 -> F1`), API (`F2 -> F3 -> F4`), Web (`F5 -> F6`), Search (`F7 -> F8`), Chat (`F9 -> F10`), and Infra (`F12 -> F13`). This validated lab uses sequential pull requests inside each sequence: a dependency merges to `main` before its child dispatches, so worker pull requests target `main` rather than an open predecessor branch. F11 is a read-only preflight gate, not an implementation stack. F11 and F12 may proceed independently after their prerequisites pass, but F13 waits for both. F14 and F15 are gated work items.
 
 - One branch and draft PR belong to one issue and one stack only.
-- A stack contains only direct linear dependencies in bottom-to-top order. Independent work uses separate stacks after shared prerequisites merge.
-- The PR base is the preceding open layer or the approved integration base. `gh stack link` records externally created PRs; chained-base correctness plus `gh stack view --json`/GitHub API proof is mandatory. Native stack visualization is optional.
+- A logical sequence contains only direct dependencies in order. Independent work uses separate sequences after shared prerequisites merge.
+- Every worker pull request targets the current default branch. This lab doesn't claim an open stacked-PR chain.
 - Only a human may invoke stack sync/rebase diagnostics. Automation may report stale topology but must not rewrite worker branches.
 - `gh stack merge`, automatic merge, self-approval, and branch-rule bypass are prohibited.
 - A changed head SHA invalidates prior checks and review.
 
-### WIP and dispatch lock
+### WIP and dispatch serialization
 
-At most two implementation stacks are active, three open PR layers exist per stack, and four PRs carry `factory:review` repository-wide. The dispatcher does not advance another layer when any applicable limit is full.
+At most two implementation stacks are active, one pull request layer is open per stack, and four PRs carry `factory:review` repository-wide. The state controller checks stack and review-buffer capacity before proposing readiness. The dispatcher remains responsible for fresh budget, duplicate assignment/session/branch/PR, and final dispatch checks.
 
-The canonical issue lock is `aimarket-factory/dispatch-lock`, keyed by repository, issue ID, expected base, and expected head/branch. Acquisition is atomic through a machine-owned check run or proven Project field. One unexpired lock and at most one Copilot session may exist per issue. Default lock TTL is 30 minutes. A duplicate event is a no-op; cancellation releases the lock after session stop proof; a maintainer may recover an expired lock only after verifying that no session, branch, or PR was created. A partial dispatch becomes `factory:blocked` and records artifacts for manual reconciliation.
+F2 owns the API package manifest, lock file, and TypeScript configuration and establishes the complete approved API dependency baseline through F10. F5 does the same for the Web package and bounded Vite/Tailwind configuration. Later parallel work cannot edit those shared manifests. A missing dependency is a contract amendment, not permission for a worker to broaden its paths.
+
+The compiled dispatcher uses issue-scoped GitHub Actions concurrency so duplicate events for the same Issue are serialized. Every queued run must re-read the live state and refuse dispatch when a session, assignment, branch, or PR already exists. The current artifacts don't create a separate application-level check-run or Project-field mutex, and documentation must not claim one. A duplicate event is a no-op after the live recheck. A partial dispatch becomes `factory:blocked` and records artifacts for manual reconciliation.
 
 ## Human gates
 
 Only a maintainer can:
 
 1. Approve an RFC or parent run.
-2. Apply `factory:ready`.
+2. Approve the bounded work-order plan and explicitly authorize F14, F15, blocked retries, and control-plane changes.
 3. Approve and run Actions on a Copilot-authored PR when GitHub requires it.
 4. Mark a draft PR ready and merge after final-head checks and independent review.
 5. Approve the staging, bootstrap, cleanup, or release environment.
