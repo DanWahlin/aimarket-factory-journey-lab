@@ -6,12 +6,14 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = path.resolve(process.env.AIMARKET_CI_ROOT ?? process.cwd());
 const nodeExecutable = process.execPath;
 
-const apiSourceRoots = ['src', 'api', 'server'];
-const apiTestRoots = ['tests/api'];
-const e2eTestRoots = ['tests/e2e'];
-const a11yTestRoots = ['tests/a11y'];
+const apiSourceRoots = ['api/src'];
+const apiTestRoots = ['api/tests/models', 'api/tests/repositories', 'api/tests/routes'];
+const clientSourceRoots = ['client/src'];
+const clientComponentTestRoots = ['client/tests/components'];
+const clientE2eTestRoots = ['client/tests/e2e'];
 const sourceExtensions = new Set(['.js', '.jsx', '.mjs', '.cjs', '.ts', '.tsx']);
 const runnableTestExtensions = new Set(['.js', '.mjs', '.cjs', '.ts']);
+const npmExecutable = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 
 export function listFiles(root = repoRoot) {
   const files = [];
@@ -59,15 +61,28 @@ function isNodeTestFile(filePath, roots) {
   return basename.endsWith('.test.js') || basename.endsWith('.test.mjs') || basename.endsWith('.test.cjs') || basename.endsWith('.test.ts');
 }
 
+function isSpecFile(filePath, roots) {
+  return hasRoot(filePath, roots) && hasExtension(filePath, sourceExtensions) && path.basename(filePath).includes('.spec.');
+}
+
 export function findApiSourceFiles(root = repoRoot) {
   return listFiles(root).filter((filePath) => hasRoot(filePath, apiSourceRoots) && hasExtension(filePath, sourceExtensions));
+}
+
+export function findClientSourceFiles(root = repoRoot) {
+  return listFiles(root).filter((filePath) => hasRoot(filePath, clientSourceRoots) && hasExtension(filePath, sourceExtensions));
+}
+
+export function findClientComponentTestFiles(root = repoRoot) {
+  return listFiles(root).filter((filePath) => hasRoot(filePath, clientComponentTestRoots) && hasExtension(filePath, sourceExtensions));
 }
 
 export function findFormatFiles(root = repoRoot) {
   return listFiles(root).filter(
     (filePath) =>
       (hasRoot(filePath, [...apiSourceRoots, ...apiTestRoots]) && hasExtension(filePath, sourceExtensions)) ||
-      isNodeTestFile(filePath, [...e2eTestRoots, ...a11yTestRoots]),
+      (hasRoot(filePath, [...clientSourceRoots, ...clientComponentTestRoots]) && hasExtension(filePath, sourceExtensions)) ||
+      isSpecFile(filePath, clientE2eTestRoots),
   );
 }
 
@@ -76,11 +91,15 @@ export function findApiTestFiles(root = repoRoot) {
 }
 
 export function findE2eTestFiles(root = repoRoot) {
-  return listFiles(root).filter((filePath) => isNodeTestFile(filePath, e2eTestRoots));
+  return listFiles(root).filter((filePath) => isSpecFile(filePath, clientE2eTestRoots));
 }
 
 export function findA11yTestFiles(root = repoRoot) {
-  return listFiles(root).filter((filePath) => isNodeTestFile(filePath, a11yTestRoots));
+  return listFiles(root).filter(
+    (filePath) =>
+      (hasRoot(filePath, [...clientSourceRoots, ...clientComponentTestRoots]) && hasExtension(filePath, sourceExtensions)) ||
+      isSpecFile(filePath, clientE2eTestRoots),
+  );
 }
 
 function printNotApplicable(command, activation) {
@@ -107,6 +126,15 @@ function run(command, args, root = repoRoot) {
   }
 
   return result.status ?? 1;
+}
+
+function runNpmScript(script, args = [], root = repoRoot) {
+  const npmArgs = ['run', script];
+  if (args.length > 0) {
+    npmArgs.push('--', ...args);
+  }
+
+  return run(npmExecutable, npmArgs, root);
 }
 
 export function translateNodeTestArgs(args) {
@@ -161,13 +189,8 @@ export function checkFormat(root = repoRoot) {
   return 0;
 }
 
-export function runBuild(root = repoRoot) {
+export function runBuild(root = repoRoot, args = []) {
   const sourceFiles = findApiSourceFiles(root);
-  if (sourceFiles.length === 0) {
-    printNotApplicable('build', 'API source');
-    return 0;
-  }
-
   const jsFiles = sourceFiles.filter((filePath) => ['.js', '.mjs', '.cjs'].includes(path.extname(filePath)));
   for (const jsFile of jsFiles) {
     const status = run(nodeExecutable, ['--check', jsFile], root);
@@ -193,7 +216,24 @@ export function runBuild(root = repoRoot) {
     }
   }
 
-  console.log(`build passed for ${sourceFiles.length} API source file(s).`);
+  if (sourceFiles.length > 0) {
+    console.log(`build passed for ${sourceFiles.length} API source file(s).`);
+  }
+
+  const clientPackagePath = path.join(root, 'client', 'package.json');
+  if (existsSync(clientPackagePath)) {
+    return runNpmScript('build', args, path.join(root, 'client'));
+  }
+
+  const clientFiles = [...findClientSourceFiles(root), ...findClientComponentTestFiles(root), ...findE2eTestFiles(root)];
+  if (clientFiles.length > 0) {
+    console.error('build requires client/package.json when client files are present.');
+    return 1;
+  }
+
+  if (sourceFiles.length === 0) {
+    printNotApplicable('build', 'API source or client package');
+  }
   return 0;
 }
 
@@ -212,16 +252,32 @@ export function runCommand(command, args = []) {
     return checkFormat();
   }
   if (command === 'build') {
-    return runBuild();
+    return runBuild(repoRoot, args);
   }
   if (command === 'test:api') {
     return runNodeTests(command, findApiTestFiles(), args);
   }
   if (command === 'test:e2e') {
-    return runNodeTests(command, findE2eTestFiles(), args);
+    if (existsSync(path.join(repoRoot, 'client', 'package.json'))) {
+      return runNpmScript('test:e2e', args, path.join(repoRoot, 'client'));
+    }
+    if (findE2eTestFiles().length > 0) {
+      console.error('test:e2e requires client/package.json so browser specs run through the client test runner.');
+      return 1;
+    }
+    printNotApplicable('test:e2e', 'client E2E spec');
+    return 0;
   }
   if (command === 'test:a11y') {
-    return runNodeTests(command, findA11yTestFiles(), args);
+    if (existsSync(path.join(repoRoot, 'client', 'package.json'))) {
+      return runNpmScript('test:a11y', args, path.join(repoRoot, 'client'));
+    }
+    if (findA11yTestFiles().length > 0) {
+      console.error('test:a11y requires client/package.json so accessibility checks run through the client test runner.');
+      return 1;
+    }
+    printNotApplicable('test:a11y', 'client accessibility');
+    return 0;
   }
 
   console.error(`Unknown CI baseline command: ${command}`);
