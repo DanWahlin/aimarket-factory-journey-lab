@@ -1,8 +1,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import Ajv2020 from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
 import schema from '../../schemas/aimarket-contract.schema.json' with { type: 'json' };
 import fixture from '../fixtures/aimarket-canonical.json' with { type: 'json' };
 
+const ajv = new Ajv2020({ allErrors: true });
+addFormats(ajv);
+const validateContract = ajv.compile(schema);
+const productSchema = schema.$defs.productFields.properties;
 const productIds = Array.from({ length: 10 }, (_, index) => `prod-${index + 1}`);
 const expectedInventory = new Map([
   ['prod-1', 25],
@@ -28,10 +34,8 @@ function moneyTotal(items) {
 function assertIsoDate(value, label) {
   assert.equal(new Date(value).toISOString(), value, `${label} must be ISO 8601 UTC`);
 }
-
 function assertProductShape(product) {
-  const productSchema = schema.$defs.product.properties;
-  assert.match(product.id, new RegExp(schema.$defs.product.properties.id.pattern));
+  assert.match(product.id, new RegExp(productSchema.id.pattern));
   assert.ok(product.name.length >= productSchema.name.minLength && product.name.length <= productSchema.name.maxLength);
   assert.ok(product.description.length >= productSchema.description.minLength && product.description.length <= productSchema.description.maxLength);
   assert.ok(product.shortDescription.length >= productSchema.shortDescription.minLength && product.shortDescription.length <= productSchema.shortDescription.maxLength);
@@ -58,6 +62,21 @@ describe('AIMarket F1 contract schemas and fixtures', () => {
     assert.equal(schema.properties.products.maxItems, 10);
     assert.equal(schema.properties.users.minItems, 2);
     assert.equal(schema.properties.orders.maxItems, 2);
+  });
+
+  it('validates the canonical fixture against the Draft 2020-12 schema', () => {
+    assert.equal(validateContract(fixture), true, ajv.errorsText(validateContract.errors));
+  });
+
+  it('rejects fixture data that violates the schema', () => {
+    const invalidFixture = structuredClone(fixture);
+    invalidFixture.search.results[0].score = 1.5;
+
+    assert.equal(validateContract(invalidFixture), false);
+    assert.ok(
+      validateContract.errors.some((error) => error.instancePath === '/search/results/0/score' && error.keyword === 'maximum'),
+      ajv.errorsText(validateContract.errors),
+    );
   });
 
   it('contains exactly the canonical users and active products from the frozen product contract', () => {
