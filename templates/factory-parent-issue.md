@@ -31,12 +31,12 @@
 |---|---|---|---|
 | Private Discussions | | | |
 | Copilot cloud agent | | | |
-| Chained-base PR + gh-stack CLI/API | | | |
+| Sequential dependency completion + current-default-branch PRs | | | |
 | Projects v2 credential isolation | | | |
 | Mandatory staging reviewer | | | |
 | Azure OIDC and RG-scoped identity | | | |
 
-Native stacked-PR visualization is optional; chained-base CLI/API correctness is required.
+Native stacked-PR visualization isn't required. Dependency completion and current-default-branch targeting are required and are verified from repository evidence.
 
 ## Budget and TTL
 
@@ -73,7 +73,7 @@ Crossing a ceiling stops new dispatch/provisioning and triggers cleanup if resou
 ## Human approvals
 
 - [ ] RFC approved.
-- [ ] Each readiness label was applied by a maintainer only when dependencies and WIP allowed it.
+- [ ] A maintainer approved the immutable plan and explicit gates; automatic F2-F13 readiness came only from the state controller after dependency and WIP proof.
 - [ ] Copilot-authored PR workflows were explicitly approved when required.
 - [ ] Every merge received final-head independent review and human approval.
 - [ ] Protected staging was approved for the exact SHA.

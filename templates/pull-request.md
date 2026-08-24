@@ -36,9 +36,9 @@
 
 ## Stack proof
 
-- [ ] Base matches the preceding declared stack layer or approved integration base.
-- [ ] `gh stack link`/API state matches `factory/task-graph.yml`.
-- [ ] Independent issues are not combined into this stack.
+- [ ] Every declared dependency is merged as `factory:done`.
+- [ ] Base matches the current default branch.
+- [ ] Independent Issues are not combined into this work sequence.
 - [ ] No automated sync/rebase or `gh stack merge` was used.
 
 ## Deterministic evidence

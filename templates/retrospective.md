@@ -39,9 +39,9 @@ First-pass CI and human corrections are baseline observations, not invented pass
 ## DAG and stack review
 
 - Did every PR link exactly one approved issue?
-- Did every stack follow declared dependencies and chained bases?
-- Were two-stack, three-layer, and four-review limits respected?
-- Did any stale head, duplicate dispatch, or lock recovery occur?
+- Did every sequence wait for declared dependencies and target the current default branch?
+- Were the limits of two active implementation stacks, one open PR layer per stack, and four PRs in review respected?
+- Did any stale head or duplicate dispatch occur, and did Issue-scoped concurrency plus live duplicate checks handle it safely?
 
 ## Product and live conformance
 

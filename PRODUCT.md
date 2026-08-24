@@ -100,9 +100,9 @@ After human staging approval, a bounded two-attempt verifier applies the same se
 | Language choice | Clarified | Factory version is Node.js 24 + TypeScript only; interactive alternatives remain available in the original journey. |
 | Order inventory consistency | Clarified | All validation, inventory decrements, and order inserts are atomic and rollback together. |
 | Product verification | Clarified | Deterministic mocks gate merges; bounded live conformance gates the prerelease. |
-| GitHub Issues, Project, specialist agents, and stacked PRs | New factory-only | These govern delivery and do not change customer behavior. |
-| Human readiness, merge, and staging approvals | New factory-only | Automation cannot self-authorize or merge. |
-| WIP, Actions/Copilot/Azure budgets, and dispatch lock | New factory-only | Flow and spend are bounded by `factory/policy.yml`. |
+| GitHub Issues, Project, specialist agents, and sequential dependent PRs | New factory-only | These govern delivery and do not change customer behavior. |
+| Human plan, gate, merge, and staging approvals | New factory-only | The controller projects readiness only inside the approved plan; automation cannot broaden authority or merge. |
+| WIP, Actions/Copilot/Azure budgets, and dispatch serialization | New factory-only | Flow and spend are bounded by `factory/policy.yml`. |
 | Dedicated ephemeral staging resource group, TTL, evidence, and verified cleanup | New factory-only | Cleanup is a prerequisite for prerelease success. |
 | Production deployment | New factory-only prohibition | No workflow, agent, or learner action may target production. |
 

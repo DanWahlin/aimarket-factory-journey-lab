@@ -20,11 +20,16 @@ state:
     - done
     - cancelled
   terminalStates: [done, cancelled]
-  humanOnlyTransitionsTo: [ready, done, cancelled]
+  humanOnlyTransitionsTo: [cancelled]
+  workflowProjectedTransitions:
+    - planned-to-ready-after-approved-plan-dependencies-and-wip
+    - review-to-done-after-verified-human-merge
 authority:
+  approvedWorkOrderRecord: factory/approved-work-orders.json
   humanOnly:
     - approve-rfc
-    - apply-ready
+    - approve-parent-plan
+    - apply-ready-for-gated-work
     - approve-and-run-copilot-pr-actions
     - mark-pr-ready
     - merge
@@ -42,27 +47,28 @@ authority:
     - administer-repository
 wip:
   maxActiveImplementationStacks: 2
-  maxOpenLayersPerStack: 3
+  maxOpenLayersPerStack: 1
   maxReviewPullRequests: 4
   stagingConcurrency: 1
 dispatch:
   readinessLabel: "factory:ready"
-  lockName: aimarket-factory/dispatch-lock
-  lockTtlMinutes: 30
+  serialization: issue-scoped-workflow-concurrency
+  requireLiveDuplicateRecheck: true
   maxSessionsPerIssue: 1
   requireFreshLiveState: true
   duplicateEventResult: no-op
   requiredBeforeDispatch:
-    - maintainer-readiness
+    - approved-parent-plan
+    - automatic-or-gated-readiness
     - dependencies-done
     - issue-contract-valid
     - expected-base-and-branch
     - wip-available
     - budgets-available
-    - lock-acquired
+    - issue-concurrency-entered
 stacks:
-  tool: github/gh-stack
-  requiredContract: chained-base-cli-api
+  model: sequential-dependencies
+  requiredContract: dependencies-merged-current-default-branch
   nativeVisualizationRequired: false
   branchMayBelongToMultipleStacks: false
   independentIssuesMayShareStack: false

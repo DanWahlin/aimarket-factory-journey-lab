@@ -16,7 +16,7 @@ No production deployment was attempted.
 - **Live API and storefront verification:** PASS
 - **Live Search and Foundry conformance:** PASS after two fixes in an isolated validation copy
 - **Exact Azure cleanup:** PASS
-- **Fully governed GitHub factory:** BLOCKED by unavailable private-repository rulesets and required environment reviewers, plus unimplemented atomic dispatch and remote setup operations
+- **Fully governed GitHub factory:** BLOCKED by unavailable private-repository rulesets and required environment reviewers, plus unimplemented remote setup operations. The later steady-state amendment adds issue-scoped workflow concurrency locally, but it remains unproven live until that amendment is merged and exercised.
 
 A successful Azure deployment does not override the GitHub governance blockers.
 
@@ -39,7 +39,7 @@ Blocked:
 - Private-repository rulesets returned GitHub's plan-upgrade response
 - Required environment reviewers returned GitHub's unsupported-plan response
 - Therefore protected staging, cleanup, and release cannot be represented as passing factory controls on the current plan
-- Atomic dispatch locking, specialist binding, and dependent-PR base retargeting remain unimplemented
+- At that validation point, remote dispatch serialization, specialist binding, and sequential default-branch orchestration remained unimplemented
 
 The repository's live setup path must stay fail-closed until those controls are implemented or the account supports them.
 
@@ -149,4 +149,4 @@ Azure CLI and Azure Developer CLI are sufficient to validate the real AIMarket d
 
 - **Azure application path:** verified
 - **Current private GitHub factory path:** blocked
-- **Public journey status:** keep the live factory marked blocked until GitHub controls, remote setup, dispatch locking, and the ownership-tag exception are resolved
+- **Public journey status:** keep the live factory marked blocked until GitHub controls, remote setup, Issue-scoped dispatch serialization, and the ownership-tag exception are resolved

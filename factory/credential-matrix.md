@@ -31,7 +31,8 @@ If no rung can be proven and isolated, the live factory is `BLOCKED`.
 ## Required configuration names
 
 - `COPILOT_GITHUB_TOKEN`: repository secret used only by compiled gh-aw jobs that launch or call GitHub Copilot; never expose it to product code or PR checks.
-- `AIMARKET_FACTORY_ENABLED`: repository variable. Keep it unset or `false` until capability checks, protected environments, OIDC, ownership tags, and cleanup have been verified. The scheduled orphan detector skips when it is not `true`.
+- `AIMARKET_FACTORY_ENABLED`: repository variable controlling product-state advancement and dispatch. Keep it `false` during control-plane changes.
+- `AIMARKET_FACTORY_AZURE_ENABLED`: separate repository variable for Azure automation. Keep it unset or `false` until protected environments, OpenID Connect (OIDC), ownership tags, and cleanup have been verified. The scheduled orphan detector also requires every read-only Azure identity variable to be populated.
 - `AZURE_CLIENT_ID`: protected staging/cleanup deployment identity variable.
 - `AZURE_READONLY_CLIENT_ID`: read-only subscription inventory identity used by the orphan detector.
 - `AZURE_PURGE_CLIENT_ID`: dedicated identity with only the narrow Cognitive Services soft-delete purge action needed for exact predeclared accounts; it is never exposed to product or PR jobs.

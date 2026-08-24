@@ -5,7 +5,7 @@ description: Operate AIMarket Factory issues, stacks, checks, staging, and evide
 
 # AIMarket Factory
 
-Use this skill only in the private lab repository. GitHub Issues authorize bounded work; Project fields display state; stacks encode linear dependencies; deterministic checks establish facts; humans approve readiness, merges, staging, cleanup, and releases.
+Use this skill only in the private lab repository. GitHub Issues authorize bounded work; Project fields display state; sequences encode linear dependencies; deterministic checks establish facts. Maintainers approve the immutable plan plus initial, gated, control-plane, and blocked-retry readiness. The state controller may promote approved F2-F13 work from planned to ready. Humans retain merge, staging, cleanup, and release gates.
 
 ## Start
 1. Read `PRODUCT.md`, `FACTORY.md`, `PLAN.md`, `factory/task-graph.yml`, `factory/policy.yml`, and the triggering issue from the repository.
@@ -15,8 +15,8 @@ Use this skill only in the private lab repository. GitHub Issues authorize bound
 5. Use safe outputs for permitted GitHub writes. Agent jobs remain read-only.
 
 ## Non-negotiable boundaries
-- Exactly one `factory:*` state label; only maintainers apply `factory:ready`, mark PRs ready, merge, approve environments, cleanup, or release.
-- One issue, one branch, one draft PR. At most two active stacks, three open layers per stack, and four PRs in review.
+- Exactly one allowed factory state label. Only maintainers authorize the immutable plan plus initial, gated, control-plane, and blocked-retry readiness; the state controller may project approved F2-F13 work from `factory:planned` to `factory:ready`.
+- One issue, one branch, one draft PR. At most two active implementation stacks, one open PR layer per stack, and four PRs in review.
 - Product workers may not modify `.github/workflows/**`, `.github/agents/**`, `.github/skills/**`, `factory/**`, setup/provisioning, deployment, cleanup, or release code.
 - PR jobs are secretless/read-only and never use `pull_request_target` to execute a PR head.
 - Azure uses protected environments and OIDC. Production is forbidden. Cleanup deletes only the declared owned RG and predeclared exceptions.

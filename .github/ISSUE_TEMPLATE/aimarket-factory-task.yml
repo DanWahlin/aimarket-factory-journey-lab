@@ -1,5 +1,5 @@
 name: AIMarket Factory task
-description: Propose one bounded F0-F15 work order. A maintainer must apply factory:ready.
+description: Propose one bounded F0-F15 work order for immutable maintainer approval and governed readiness.
 title: "[F#] "
 labels: ["factory:proposed"]
 body:
@@ -58,5 +58,5 @@ body:
     attributes:
       label: Human authority
       options:
-        - label: I understand only a maintainer may apply factory:ready and authorize implementation.
+        - label: I understand a maintainer must approve this immutable work order; only the controller or an explicit maintainer gate may later apply factory:ready.
           required: true

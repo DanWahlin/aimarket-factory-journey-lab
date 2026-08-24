@@ -1,6 +1,6 @@
 # <F0–F15>: <bounded outcome>
 
-> Apply exactly one `factory:*` state label. Only a maintainer may apply `factory:ready`. This issue authorizes one branch, one worker session, and one draft PR only after readiness.
+> Apply exactly one `factory:*` state label. After the parent plan is approved, the state controller may apply `factory:ready` to automatic work when dependencies and WIP allow; a maintainer applies it to gated work. This issue authorizes one branch, one worker session, and one draft PR only after readiness.
 
 ## Work-order metadata
 
@@ -42,8 +42,8 @@
 - [ ] Dependencies are done.
 - [ ] Applicable stack/review WIP is available.
 - [ ] Budget and TTL remain within policy.
-- [ ] Expected base/head and dispatch lock are clear.
-- [ ] Maintainer applied `factory:ready` (not requested or self-applied by an agent).
+- [ ] Expected base/head is clear and no assignment, session, branch, or PR already exists for this Issue.
+- [ ] The approved parent plan authorizes automatic readiness after dependencies, WIP, budget, and duplicate-state checks, or a maintainer explicitly authorized this gated work item.
 
 ## Owned paths
 
