@@ -51,10 +51,9 @@
         "createdAt": { "$ref": "#/$defs/isoDateTime" }
       }
     },
-    "product": {
+    "productFields": {
       "type": "object",
       "required": ["id", "name", "description", "shortDescription", "price", "category", "tags", "inventory", "rating", "reviewCount", "imageUrl", "sellerId", "status", "createdAt", "updatedAt"],
-      "additionalProperties": false,
       "properties": {
         "id": { "type": "string", "pattern": "^prod-(?:[1-9]|10)$" },
         "name": { "type": "string", "minLength": 1, "maxLength": 200 },
@@ -72,6 +71,11 @@
         "createdAt": { "$ref": "#/$defs/isoDateTime" },
         "updatedAt": { "$ref": "#/$defs/isoDateTime" }
       }
+    },
+    "product": {
+      "type": "object",
+      "allOf": [{ "$ref": "#/$defs/productFields" }],
+      "unevaluatedProperties": false
     },
     "order": {
       "type": "object",
@@ -148,14 +152,16 @@
       }
     },
     "searchResult": {
+      "type": "object",
       "allOf": [
-        { "$ref": "#/$defs/product" },
+        { "$ref": "#/$defs/productFields" },
         {
           "type": "object",
           "required": ["score"],
           "properties": { "score": { "type": "number", "minimum": 0, "maximum": 1 } }
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     },
     "chatMessage": {
       "type": "object",

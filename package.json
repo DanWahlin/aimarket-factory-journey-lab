@@ -7,6 +7,17 @@
     "node": ">=24"
   },
   "scripts": {
-    "test:contracts": "node --test tests/contracts/*.test.mjs"
+    "format:check": "node -e \"console.log('format:check not applicable before F5 React shell')\"",
+    "build": "node -e \"console.log('build not applicable before F5 React shell')\"",
+    "test": "npm run test:contracts",
+    "test:contracts": "node --test tests/contracts/*.test.mjs",
+    "test:api": "node -e \"console.log('test:api not applicable before F4 REST routes')\"",
+    "test:e2e": "node -e \"console.log('test:e2e not applicable before F6 browser flows')\"",
+    "test:a11y": "node -e \"console.log('test:a11y not applicable before F6 browser flows')\"",
+    "check:licenses": "node tests/contracts/check-licenses.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
   }
 }
