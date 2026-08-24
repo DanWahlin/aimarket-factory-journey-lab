@@ -28,7 +28,7 @@ safe-outputs:
     name: copilot
     allowed: [copilot]
     max: 1
-    target: "*"
+    target: ${{ github.event.issue.number || inputs.issue_number }}
     base-branch: main
     github-token: ${{ secrets.GH_AW_AGENT_TOKEN }}
   add-comment:
